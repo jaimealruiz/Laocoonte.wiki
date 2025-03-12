@@ -1,4 +1,3 @@
-Welcome to the Laocoonte wiki!
 # LAOCOONTE: Proyecto de Detección de Anomalías en Tráfico de Red con Autoencoder y One-Class SVM
 
 ## 1. Introducción
