@@ -1,4 +1,4 @@
-# LAOCOONTE: Proyecto de Detección de Anomalías en Tráfico de Red con Autoencoder y One-Class SVM
+# LAOCOONTE: IDS para Detección de Anomalías en Tráfico de Red basado en Autoencoder y One-Class SVM
 
 ## 1. Introducción
 Este proyecto tiene como objetivo la detección de anomalías en tráfico de red, con especial interés en ataques tipo DDoS. Se ha diseñado un sistema basado en **Autoencoder con capas convolucionales** para extraer características útiles y posteriormente clasificar las anomalías utilizando un clasificador **One-Class SVM** (OCSVM).
