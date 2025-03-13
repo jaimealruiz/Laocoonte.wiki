@@ -53,7 +53,7 @@ La combinación del autoencoder con OCSVM ha mostrado una precisión excelente y
 ### Decisiones tomadas hasta ahora:
 - Se ha decidido utilizar un modelo híbrido (Autoencoder + OCSVM) debido a la mejora significativa en la reducción de falsos positivos frente al uso exclusivo del autoencoder.
 - Se ha guardado el modelo OCSVM en formato .pkl para futuras predicciones rápidas e integraciones.
-### Próximos pasos recomendados:
+### Próximos pasos:
 - Realizar un ajuste fino adicional en parámetros del OCSVM (nu, gamma) para optimizar el recall.
 - Evaluar diferentes arquitecturas o técnicas de reducción dimensional en el autoencoder.
 - Probar la solución en un entorno más próximo a producción, considerando flujos de tráfico en tiempo real.
