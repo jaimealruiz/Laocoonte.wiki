@@ -28,14 +28,32 @@ La evaluación inicial del modelo, basada en el umbral del error de reconstrucci
 
 Se identificó un número significativo de falsos positivos, lo cual motivó buscar una solución adicional.
 
-### 2.3. Optimización: Incorporación de One-Class SVM
-Debido a la necesidad de mejorar la clasificación de anomalías y reducir falsos positivos, se decidió incorporar un clasificador **One-Class SVM (OCSVM)** utilizando como entrada la representación latente generada por el Autoencoder. Se ha desarrollado el script necesario y actualmente se encuentra en fase de ejecución para realizar pruebas iniciales.
 
-Aún no se han obtenido resultados definitivos con OCSVM.
+### Optimización: Combinación con One-Class SVM
+Decidimos aprovechar la capacidad del autoencoder para extraer embeddings latentes significativos y complementar esta técnica con un clasificador especializado en detección de anomalías, el One-Class SVM.
 
-## 3. Próximos Pasos
-- Completar las pruebas con **OCSVM**.
-- Evaluar resultados y ajustar hiperparámetros del OCSVM.
-- Analizar métricas combinadas y realizar ajustes adicionales si es necesario.
-- Considerar posibles mejoras o modificaciones en la arquitectura del Autoencoder en función de los resultados obtenidos.
+#### Procedimiento implementado con OCSVM:
+Se utilizaron embeddings latentes generados por el autoencoder entrenado.
+El OCSVM se entrenó exclusivamente con tráfico normal (embeddings latentes de entrenamiento).
+Posteriormente, se realizó una validación del modelo híbrido con muestras tanto benignas como maliciosas.
+#### Resultados del modelo híbrido Autoencoder + OCSVM (tras ajuste fino):
+- **Precisión (detección de anomalías):** 99%
+- **Recall:** 70%
+- **F1-Score:** 82.1%
+- **AUC-ROC:** 83.2%
+- **Latencia promedio por muestra:** 0.8103 ms
+#### Matriz de Confusión y tasas relativas:
+- **True Positives (TP):** 175637 (55.29%)
+- **False Positives (FP):** 2,005 (0.63%)
+- **True Negatives (TN):** 63,005 (19.84%)
+- **False Negatives (FN):** 77,035 (24.24%)
 
+La combinación del autoencoder con OCSVM ha mostrado una precisión excelente y una muy baja tasa de falsos positivos (0.63%), lo cual es crítico en aplicaciones de detección de anomalías para reducir falsas alarmas. Sin embargo, existe margen de mejora en el recall, ya que la tasa de falsos negativos es aún considerable (24.24%).
+
+### Decisiones tomadas hasta ahora:
+- Se ha decidido utilizar un modelo híbrido (Autoencoder + OCSVM) debido a la mejora significativa en la reducción de falsos positivos frente al uso exclusivo del autoencoder.
+- Se ha guardado el modelo OCSVM en formato .pkl para futuras predicciones rápidas e integraciones.
+### Próximos pasos recomendados:
+- Realizar un ajuste fino adicional en parámetros del OCSVM (nu, gamma) para optimizar el recall.
+- Evaluar diferentes arquitecturas o técnicas de reducción dimensional en el autoencoder.
+- Probar la solución en un entorno más próximo a producción, considerando flujos de tráfico en tiempo real.
