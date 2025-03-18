@@ -50,10 +50,97 @@ Posteriormente, se realizó una validación del modelo híbrido con muestras tan
 
 La combinación del autoencoder con OCSVM ha mostrado una precisión excelente y una muy baja tasa de falsos positivos (0.63%), lo cual es crítico en aplicaciones de detección de anomalías para reducir falsas alarmas. Sin embargo, existe margen de mejora en el recall, ya que la tasa de falsos negativos es aún considerable (24.24%).
 
-### Decisiones tomadas hasta ahora:
-- Se ha decidido utilizar un modelo híbrido (Autoencoder + OCSVM) debido a la mejora significativa en la reducción de falsos positivos frente al uso exclusivo del autoencoder.
-- Se ha guardado el modelo OCSVM en formato .pkl para futuras predicciones rápidas e integraciones.
-### Próximos pasos:
-- Realizar un ajuste fino adicional en parámetros del OCSVM (nu, gamma) para optimizar el recall.
-- Evaluar diferentes arquitecturas o técnicas de reducción dimensional en el autoencoder.
-- Probar la solución en un entorno más próximo a producción, considerando flujos de tráfico en tiempo real.
+Para solucionar esto, se realizaron múltiples iteraciones y ajustes en el autoencoder convolucional para mejorar las representaciones latentes, evaluando visualmente los resultados mediante PCA y t-SNE.
+
+### Iteraciones y Resultados:
+#### Primera Versión del Autoencoder (Versión 0)
+- Arquitectura inicial con poca regularización.
+- Resultados iniciales aceptables, pero las representaciones latentes estaban parcialmente superpuestas.
+
+Necesidad evidente de mejoras en la separabilidad.
+
+Visualización PCA (v0)
+
+Visualización t-SNE (v0)
+
+#### Segunda Versión (Versión 1)
+- Se añadieron capas adicionales (BatchNormalization, Dropout).
+- Introducción de activación LeakyReLU para robustez.
+
+##### Resultados:
+- Mejor separación inicial en PCA, pero aún superposición notable.
+- t-SNE no mostró diferencias significativas.
+
+##### Conclusión: Mejora parcial; necesario ajustar más profundamente.
+Gráficos:
+Visualización PCA (v1)
+Visualización t-SNE (v1)
+
+#### Versión 2:
+Modificaciones adicionales en profundidad de red y ajustes en parámetros del entrenamiento (mayor Dropout).
+
+Resultados:
+PCA reveló una separación más clara entre grupos de datos normales y anomalías.
+Sin mejora clara en la visualización t-SNE.
+
+Conclusión: Avance notable en PCA, recomendando seguir ajustando.
+Gráficos</strong>:
+Visualización PCA (v2)
+Visualización t-SNE (v2)
+
+#### Versión 3:
+Mayor énfasis en regularización y estabilidad de entrenamiento (BatchNormalization en todas las capas y Dropout estabilizado al 0.3).
+
+##### Resultados:
+Representaciones latentes PCA visiblemente más agrupadas, aunque persiste algo de solapamiento.
+t-SNE sin mejoras notorias frente a versiones previas.
+
+##### Conclusión: 
+Resultados prometedores, pero aún no ideales; la estabilidad mejoró.
+##### Gráficos:
+
+Visualización PCA (v3)
+Visualización t-SNE (v3)
+
+#### Versión 4, actualmente en ejecución:
+- Reducción significativa de la dimensionalidad del espacio latente (de 8 a 4).
+- Regularización L2 en capas convolucionales (kernel_regularizer=l2(1e-4)).
+- Learning rate dinámico (ExponentialDecay + ReduceLROnPlateau).
+- Métrica adicional SSIM para monitoreo de calidad estructural de las reconstrucciones.
+
+##### Hipótesis:
+- Se espera mayor compresión y menos dispersión en PCA.
+- Mejora significativa en discriminación visual y métrica de las reconstrucciones.
+
+
+#### Combinación Autoencoder + OCSVM
+Se implementó un pipeline combinando el autoencoder con un OCSVM entrenado sobre los embeddings latentes
+Resultados combinados (versión anterior):
+- AUC-ROC: 0.802
+- Accuracy global: 70%
+- Precisión en anomalías: alta (99%), pero con recall mejorable (64%).
+
+##### Conclusión: buenos resultados preliminares, pero todavía susceptibles de mejora mediante ajustes adicionales del autoencoder.
+
+### 🎯 Decisiones y Estrategia adoptada:
+#### Enfoque principal: 
+- Ajustar primero el autoencoder para mejorar representaciones latentes antes de refinar el OCSVM.
+- Priorizamos visualización y análisis mediante PCA y t-SNE como guía para optimización del espacio latente.
+- Incrementamos progresivamente la complejidad y regularización del modelo para estabilizar el entrenamiento.
+
+### 🚩 Retos pendientes:
+- Finalizar y evaluar la ejecución actual (versión 4) para verificar mejoras reales.
+- Encontrar el balance óptimo entre compresión y pérdida de información en representaciones latentes.
+- Mejorar la métrica recall para las anomalías en la combinación autoencoder + OCSVM.
+
+
+### 🖼️ Galería de Resultados (resumen visual):
+Versión | Visualización PCA | Visualización t-SNE | Observaciones
+-- | -- | -- | --
+v0 | 📊 | 📊 | Separabilidad baja, ajustes necesarios.
+v1 | 📊 | 📊 | Mejora leve en PCA.
+v2 | 📊 | 📊 | PCA claramente mejor, resultados prometedores.
+v3 | 📊 | 📊 | Estabilidad incrementada, aunque aún mejorable.
+v4 | (pendiente) | (pendiente) | Esperamos mejoras adicionales en agrupamiento.
+
+Última actualización: 18 de marzo de 2025.
