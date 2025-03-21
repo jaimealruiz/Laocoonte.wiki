@@ -1,6 +1,4 @@
-# 🛠️ Historial de Desarrollo del Proyecto
-
-## LAOCOONTE: IDS para Detección de Anomalías en Tráfico de Red usando Autoencoder CNN 1D y One-Class SVM
+# Historial de Desarrollo del Proyecto
 
 ---
 
