@@ -45,7 +45,12 @@ Develop an efficient anomaly detection system for network traffic, with a specia
   - **Adjustments needed** to improve separability.
 
 📊 **PCA Visualization (v0)**
+
+![PCA Visualization (v0)](https://github.com/jaimealruiz/Laocoonte/blob/development/results/cae%2Bocsvm/PCA_ae_v0.png)
+
 📊 **t-SNE Visualization (v0)**
+
+![t-SNE Visualization (v0)](https://github.com/jaimealruiz/Laocoonte/blob/development/results/cae%2Bocsvm/t-SNE_ae_v0.png)
 
 ---
 
@@ -58,7 +63,12 @@ Develop an efficient anomaly detection system for network traffic, with a specia
   - **t-SNE showed no significant changes**.
 
 📊 **PCA Visualization (v1)**
+
+![PCA Visualization (v1)](https://github.com/jaimealruiz/Laocoonte/blob/development/results/cae%2Bocsvm/PCA_ae_v1.png)
+
 📊 **t-SNE Visualization (v1)**
+
+![t-SNE Visualization (v1)](https://github.com/jaimealruiz/Laocoonte/blob/development/results/cae%2Bocsvm/t-SNE_ae_v1.png)
 
 ---
 
@@ -71,7 +81,12 @@ Develop an efficient anomaly detection system for network traffic, with a specia
   - **t-SNE remained largely unchanged**.
 
 📊 **PCA Visualization (v2)**
+
+![PCA Visualization (v2)](https://github.com/jaimealruiz/Laocoonte/blob/development/results/cae%2Bocsvm/PCA_ae_v2.png)
+
 📊 **t-SNE Visualization (v2)**
+
+![t-SNE Visualization (v2)](https://github.com/jaimealruiz/Laocoonte/blob/development/results/cae%2Bocsvm/t-SNE_ae_v2.png)
 
 ---
 
@@ -84,7 +99,12 @@ Develop an efficient anomaly detection system for network traffic, with a specia
   - **Some overlap still present**.
 
 📊 **PCA Visualization (v3)**
+
+![PCA Visualization (v2)](https://github.com/jaimealruiz/Laocoonte/blob/development/results/cae%2Bocsvm/PCA_ae_v3.png)
+
 📊 **t-SNE Visualization (v3)**
+
+![t-SNE Visualization (v3)](https://github.com/jaimealruiz/Laocoonte/blob/development/results/cae%2Bocsvm/t-SNE_ae_v3.png)
 
 ---
 
