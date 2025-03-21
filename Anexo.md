@@ -1,12 +1,12 @@
-# 📑 Anexo: Definición de Métricas y Técnicas de Evaluación
+# Anexo: Definición de Métricas y Técnicas de Evaluación
 
 Este anexo recoge las principales métricas y técnicas utilizadas en el desarrollo y evaluación del sistema de detección de anomalías basado en **Autoencoder + One-Class SVM**.
 
 ---
 
-## 📊 Métricas de Evaluación
+## Métricas de Evaluación
 
-### 🔹 Precisión (Precision)
+### Precisión (Precision)
 **Fórmula:**
 Precision = TP / (TP + FP)
 
@@ -18,7 +18,7 @@ Indica la proporción de instancias clasificadas como **anomalías** que realmen
 
 ---
 
-### 🔹 Recall (Sensibilidad o Tasa de Verdaderos Positivos)
+### Recall (Sensibilidad o Tasa de Verdaderos Positivos)
 **Fórmula:**
 Recall = TP / (TP + FN)
 
@@ -30,7 +30,7 @@ Mide cuántas **anomalías reales** han sido detectadas correctamente.
 
 ---
 
-### 🔹 F1-Score (Media Armónica de Precision y Recall)
+### F1-Score (Media Armónica de Precision y Recall)
 **Fórmula:**
 F1 = 2 * (Precision * Recall) / (Precision + Recall)
 
@@ -42,7 +42,7 @@ Es una medida equilibrada entre **precisión y recall**.
 
 ---
 
-### 🔹 AUC-ROC (Área Bajo la Curva ROC)
+### AUC-ROC (Área Bajo la Curva ROC)
 Evalúa la capacidad del modelo para distinguir entre normales y anomalías.
 
 Valores interpretativos:
@@ -53,7 +53,7 @@ Valores interpretativos:
 
 ---
 
-### 🔹 Accuracy (Exactitud)
+### Accuracy (Exactitud)
 **Fórmula:**
 Accuracy = (TP + TN) / (TP + TN + FP + FN)
 
@@ -62,19 +62,19 @@ Mide el porcentaje de predicciones correctas considerando **normales y anomalía
 
 ---
 
-## 🔬 Técnicas de Análisis del Espacio Latente
+## Técnicas de Análisis del Espacio Latente
 
-### 📌 PCA (Análisis de Componentes Principales)
+### PCA (Análisis de Componentes Principales)
 PCA es una técnica de reducción de dimensionalidad que transforma los datos a un espacio de menor dimensión manteniendo la **máxima varianza posible**.
 
 ---
 
-### 📌 t-SNE (t-Distributed Stochastic Neighbor Embedding)
+### t-SNE (t-Distributed Stochastic Neighbor Embedding)
 t-SNE es una técnica de reducción de dimensionalidad que mantiene relaciones de vecindad local, ayudando a visualizar agrupaciones de datos en el espacio latente.
 
 ---
 
-### 📌 Matriz de Confusión
+### Matriz de Confusión
 | Predicción vs Realidad | Normal (Real) | Anomalía (Real) |
 |------------------------|--------------|----------------|
 | **Normal (Predicho)**  | TN (True Negative) | FN (False Negative) |
@@ -82,7 +82,7 @@ t-SNE es una técnica de reducción de dimensionalidad que mantiene relaciones d
 
 ---
 
-## 🎯 Resumen de Métricas y Técnicas Utilizadas
+## Resumen de Métricas y Técnicas Utilizadas
 
 | Métrica / Técnica | Propósito | Interpretación |
 |------------------|-----------|----------------|
