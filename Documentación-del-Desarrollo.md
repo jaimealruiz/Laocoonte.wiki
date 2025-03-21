@@ -4,32 +4,32 @@
 
 ---
 
-## 📌 1. Introducción
+## 1. Introducción
 
-### 🎯 Objetivo
+### Objetivo
 Desarrollar un sistema eficiente de detección de anomalías en tráfico de red, con especial atención en **ataques DDoS**, combinando:
 
 - **Autoencoder Convolucional (CNN 1D)** para extracción efectiva de representaciones latentes.
 - **One-Class SVM (OCSVM)** para la detección de anomalías a partir de los embeddings generados por el autoencoder.
 
-### 🚀 Motivación
+### Motivación
 - **Reducir falsos positivos**, evitando alarmas innecesarias.
 - **Mejorar la detección de ataques críticos**, incrementando **precisión** y **recall**.
 
 ---
 
-## 🛠️ 2. Fases del Proyecto
+## 2. Fases del Proyecto
 
-### 🔹 2.1 Selección y Procesamiento del Dataset
+### 2.1 Selección y Procesamiento del Dataset
 
-#### 📂 Dataset utilizado: **CICIDS2017**
+#### Dataset utilizado: **CICIDS2017**
 - Tráfico de red etiquetado con eventos **benignos y maliciosos**.
 - Preprocesamiento realizado:
   - **Eliminación de columnas irrelevantes** (IP de origen/destino, timestamps).
   - **Selección de características numéricas relevantes**.
   - **Normalización** con `MinMaxScaler`.
 
-#### 🔄 División del dataset:
+#### División del dataset:
 | Conjunto | Propósito |
 |----------|----------|
 | `X_train` | Entrenamiento del Autoencoder y OCSVM (*solo tráfico benigno*). |
@@ -38,9 +38,9 @@ Desarrollar un sistema eficiente de detección de anomalías en tráfico de red,
 
 ---
 
-### 🔹 2.2 Diseño del Autoencoder CNN 1D (Iteraciones Detalladas)
+### 2.2 Diseño del Autoencoder CNN 1D (Iteraciones Detalladas)
 
-#### ✅ **Versión inicial (v0)**
+#### **Versión inicial (v0)**
 - **Arquitectura básica:** Capas `Conv1D` con mínima regularización.
 - **Resultados:**
   - **PCA y t-SNE** mostraron **alta superposición** entre clases.
@@ -51,7 +51,7 @@ Desarrollar un sistema eficiente de detección de anomalías en tráfico de red,
 
 ---
 
-#### ✅ **Versión 1 (v1)**
+#### **Versión 1 (v1)**
 - **Mejoras introducidas:**
   - `BatchNormalization` y `Dropout (0.2)`.
   - **Activación `LeakyReLU`** para mejorar estabilidad.
@@ -64,7 +64,7 @@ Desarrollar un sistema eficiente de detección de anomalías en tráfico de red,
 
 ---
 
-#### ✅ **Versión 2 (v2)**
+#### **Versión 2 (v2)**
 - **Cambios adicionales:**
   - **Aumento de la complejidad** con más capas.
   - **Dropout más alto** para mayor regularización.
@@ -77,7 +77,7 @@ Desarrollar un sistema eficiente de detección de anomalías en tráfico de red,
 
 ---
 
-#### ✅ **Versión 3 (v3)**
+#### **Versión 3 (v3)**
 - **Ajustes adicionales:**
   - **Dropout (0.3) fijo en todas las capas**.
   - **BatchNormalization en todas las capas**.
@@ -90,7 +90,7 @@ Desarrollar un sistema eficiente de detección de anomalías en tráfico de red,
 
 ---
 
-#### ✅ **Versión 4 (v4, versión actual)**
+#### **Versión 4 (v4, versión actual)**
 - **Mejoras clave:**
   - **Reducción de la dimensionalidad latente** (de `8` a `4`).
   - **Regularización `L2` en capas convolucionales** (`kernel_regularizer=l2(1e-4)`).
@@ -107,7 +107,7 @@ Desarrollar un sistema eficiente de detección de anomalías en tráfico de red,
 
 ---
 
-### 🔹 2.3 Evaluación Inicial del Autoencoder (v0)
+### 2.3 Evaluación Inicial del Autoencoder (v0)
 **Métricas iniciales:**
 | Métrica | Valor |
 |---------|------|
@@ -123,7 +123,7 @@ Desarrollar un sistema eficiente de detección de anomalías en tráfico de red,
 
 ## 📊 3. Implementación del Pipeline Autoencoder + One-Class SVM
 
-### 🏗️ **Idea central**
+### **Idea central**
 - **Usar embeddings latentes del Autoencoder** como input para el **One-Class SVM**.
 - **OCSVM entrenado solo con tráfico normal**, para detectar desviaciones en el espacio latente.
 
@@ -135,41 +135,41 @@ Desarrollar un sistema eficiente de detección de anomalías en tráfico de red,
 | **F1-Score** | `82.1%` |
 | **AUC-ROC** | `83.2%` |
 
-📌 **Conclusión actual:**  
-✔️ **Precisión excelente (99%)**,  
-⚠️ **Recall aún mejorable (70%)**.
+**Conclusión actual:**  
+**Precisión excelente (99%)**,  
+**Recall aún mejorable (70%)**.
 
 ---
 
-## 🔧 6. Estrategia Actual y Decisiones Pendientes
+## 6. Estrategia Actual y Decisiones Pendientes
 
-### 🎯 **Estrategia actualizada**
+### **Estrategia actualizada**
 - **Optimización de OCSVM** mediante **búsqueda exhaustiva de hiperparámetros** (`nu`, `gamma`).
 - **Seguimiento visual constante** con PCA, t-SNE y métricas de evaluación.
 - **Reducción progresiva de la dimensionalidad latente** sin perder información crítica.
 
-### 📝 **Próximos pasos**
-✅ **Ajustar hiperparámetros de OCSVM** para maximizar recall.  
-✅ **Validar resultados finales** con nuevas métricas.  
-✅ **Implementar validación cruzada** para mayor robustez estadística.
+### **Próximos pasos**
+**Ajustar hiperparámetros de OCSVM** para maximizar recall.  
+**Validar resultados finales** con nuevas métricas.  
+**Implementar validación cruzada** para mayor robustez estadística.
 
 ---
 
-## 🚩 7. Retos Pendientes Identificados
-📌 **Aumentar recall sin perder precisión**.  
-📌 **Optimizar visualización t-SNE** para mejor análisis del embedding.  
-📌 **Garantizar robustez del modelo en distintos tipos de anomalías**.  
+## 7. Retos Pendientes Identificados
+**Aumentar recall sin perder precisión**.  
+**Optimizar visualización t-SNE** para mejor análisis del embedding.  
+**Garantizar robustez del modelo en distintos tipos de anomalías**.  
 
 ---
 
-## 📅 8. Estado Actual del Proyecto (al 19/03/2025)
-✅ **Autoencoder optimizado hasta versión 4**.  
-✅ **One-Class SVM en proceso de ajuste fino**.  
-✅ **Próximamente: Evaluación final del pipeline completo**.  
+## 8. Estado Actual del Proyecto (al 19/03/2025)
+**Autoencoder optimizado hasta versión 4**.  
+**One-Class SVM en proceso de ajuste fino**.  
+**Próximamente: Evaluación final del pipeline completo**.  
 
 ---
 
-## 🖼️ 9. Galería Visual Resumida
+## 9. Galería Visual Resumida
 
 | Versión | PCA | t-SNE | Observaciones |
 |---------|------|------|--------------|
