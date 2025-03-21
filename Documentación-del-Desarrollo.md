@@ -119,13 +119,13 @@ Desarrollar un sistema eficiente de detección de anomalías en tráfico de red,
 
 ---
 
-## 📊 3. Implementación del Pipeline Autoencoder + One-Class SVM
+## 3. Implementación del Pipeline Autoencoder + One-Class SVM
 
 ### **Idea central**
 - **Usar embeddings latentes del Autoencoder** como input para el **One-Class SVM**.
 - **OCSVM entrenado solo con tráfico normal**, para detectar desviaciones en el espacio latente.
 
-### 📈 **Resultados híbridos iniciales**
+### **Resultados híbridos iniciales**
 | Métrica | Resultado |
 |---------|----------|
 | **Precisión en anomalías** | `99%` |
