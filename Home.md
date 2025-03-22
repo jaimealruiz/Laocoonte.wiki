@@ -1,6 +1,8 @@
 # LAOCOONTE: Intelligent Intrusion Detection System (IDS)
 
-**"Detecting network threats before they infiltrate"**
+> **“Timeo Danaos et dona ferentes”**
+
+![Laocoonte Banner](https://github.com/jaimealruiz/Laocoonte/blob/main/results/laocoonte_banner.png)
 
 ## Introduction
 
