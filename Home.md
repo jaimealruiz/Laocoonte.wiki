@@ -2,7 +2,7 @@
 
 > **“Timeo Danaos et dona ferentes”**
 
-![Laocoonte Banner](https://github.com/jaimealruiz/Laocoonte/blob/main/results/laocoonte_banner.png)
+![Laocoonte Banner](https://github.com/jaimealruiz/Laocoonte/blob/main/imgs/laocoonte_banner.png)
 
 ## Introduction
 
